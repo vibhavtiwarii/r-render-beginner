@@ -1,4 +1,4 @@
-FROM rocker/r-base:latest
+FROM rocker/r-base:4.5.2
 
 RUN apt-get update && apt-get install -y \
     libcurl4-openssl-dev \
@@ -8,8 +8,6 @@ RUN apt-get update && apt-get install -y \
 RUN R -e "install.packages('plumber', repos='https://cloud.r-project.org')"
 
 WORKDIR /app
-COPY . /app
-
-EXPOSE 8000
+COPY api.R run.R /app/
 
 CMD ["Rscript", "run.R"]
